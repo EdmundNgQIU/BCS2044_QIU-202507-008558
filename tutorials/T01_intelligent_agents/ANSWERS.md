@@ -43,7 +43,7 @@ The conditions help the agent check if any part is dirty. If both is clean, it s
 ## AI use declaration
 
 - [ ] I did not use any AI tool for this tutorial.
-- [/] I used GitHub Copilot or another AI tool, as described below.
+- [x] I used GitHub Copilot or another AI tool, as described below.
 
 | Question | Tool | What I asked or accepted | What I changed or checked myself |
 |2|Qwen|What PEAS are required for this question|Unfortunately nothing much|
