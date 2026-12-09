@@ -13,25 +13,19 @@ class ModelBasedVacuumAgent:
         self.state = {"A": None, "B": None}
 
     def act(self, location: str, status: str) -> str:
-        """Update the internal state from the percept, then choose an action.
-
-        Args:
-            location: "A" or "B", the square the agent is in.
-            status: "Clean" or "Dirty", the state of that square.
-
-        Returns:
-            One of "Suck", "Left", "Right" or "NoOp".
-        """
         # Step 1: update the internal state from the percept.
         self.state[location] = status
 
         # Step 2: choose an action using the state.
-        # TODO: if the current square is dirty, remember it will be clean
-        #       after sucking, and return "Suck".
-        # TODO: if both squares are known to be "Clean", return "NoOp".
-        # TODO: otherwise move to the other square.
-        raise NotImplementedError("Complete ModelBasedVacuumAgent.act")
+        if status == "Dirty":
+            # Remember it will be clean after sucking.
+            self.state[location] = "Clean"
+            return "Suck"
 
+        if self.state["A"] == "Clean" and self.state["B"] == "Clean":
+            return "NoOp"
+
+        return "Right" if location == "A" else "Left"
 
 if __name__ == "__main__":
     agent = ModelBasedVacuumAgent()
