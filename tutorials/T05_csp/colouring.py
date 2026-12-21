@@ -50,11 +50,14 @@ def consistent(region: str, colour: str, assignment: dict, must_be: dict) -> boo
     Only compare with regions that are ALREADY in assignment. Empty regions
     cannot break a rule yet.
     """
-    # TODO R2: if region is in must_be and colour is not must_be[region], return False.
-    # TODO R1: for every neighbour of region that is already in assignment,
-    #          return False if that neighbour has the same colour.
-    # TODO: if nothing was broken, return True.
-    raise NotImplementedError("Complete consistent")
+    # R2: a region pinned by must_be may only take that exact colour.
+    if region in must_be and colour != must_be[region]:
+        return False
+    # R1: no already-coloured neighbour may share this colour.
+    for neighbour in NEIGHBOURS[region]:
+        if assignment.get(neighbour) == colour:
+            return False
+    return True
 
 
 def backtrack(assignment: dict, domains: dict, must_be: dict, stats: dict) -> dict | None:
@@ -65,17 +68,24 @@ def backtrack(assignment: dict, domains: dict, must_be: dict, stats: dict) -> di
     stats       a dict {"nodes": 0}; add 1 to stats["nodes"] for EVERY value you try,
                 before you check it, whether it passes or not
     """
-    # TODO 1 (stop): if every region in REGIONS has a colour, return a COPY of assignment.
-    #        Hint: dict(assignment) makes a copy.
-    # TODO 2 (pick): the next region is the first region in REGIONS not yet in assignment.
-    # TODO 3 (try): for each colour in domains[region], in order:
-    #          - add 1 to stats["nodes"]
-    #          - (check) if consistent(region, colour, assignment, must_be):
-    #                put it in assignment, then call backtrack(...) to go deeper.
-    #                If that call returned a solution, return it at once.
-    #                Otherwise UNDO: delete region from assignment (this is the backtrack).
-    # TODO 4 (stuck): no colour worked, so return None.
-    raise NotImplementedError("Complete backtrack")
+    # 1 (stop): every region has a colour -> return a COPY of the full assignment.
+    if all(region in assignment for region in REGIONS):
+        return dict(assignment)
+
+    # 2 (pick): the first region in REGIONS that is not yet filled.
+    region = next(r for r in REGIONS if r not in assignment)
+
+    # 3 (try): each colour in the domain, in order.
+    for colour in domains[region]:
+        stats["nodes"] += 1                      # count BEFORE the check, always
+        if consistent(region, colour, assignment, must_be):
+            assignment[region] = colour          # commit the choice
+            solution = backtrack(assignment, domains, must_be, stats)
+            if solution is not None:             # deeper call found one -> pass it up
+                return solution
+            del assignment[region]               # 4: undo, and try the next colour
+    # No colour worked: this branch is stuck, tell the caller to backtrack.
+    return None
 
 
 def filter_domains(must_be: dict) -> dict:
@@ -88,9 +98,10 @@ def filter_domains(must_be: dict) -> dict:
          "C": ["Red", "Maroon"], "D": ["Red"]}
     A must_be colour that is not in COLOURS leaves that region with [].
     """
-    # TODO: build and return the dict. A dict comprehension with a list
-    #       comprehension inside works well.
-    raise NotImplementedError("Complete filter_domains")
+    # Keep only the pinned colour for must_be regions; others keep every colour.
+    # A pinned colour outside COLOURS leaves an empty domain -> infeasible, found before search.
+    return {region: [c for c in COLOURS if region not in must_be or c == must_be[region]]
+            for region in REGIONS}
 
 
 # ---------------------------------------------------------------------------
