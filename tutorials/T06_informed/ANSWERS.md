@@ -160,5 +160,5 @@ Tick one and describe briefly. Be honest: using AI is allowed, hiding it is not.
 
 | Question | Tool | What I asked or accepted | What I changed or checked myself |
 |---|---|---|---|
-| Q2, Q4 | AI chat assistant (Qwen via Qiu studio) | Asked for help implementing priority_search, the three priority functions, accept_probability and anneal following the TODO specs; reviewed the generated code line by line | Ran both check scripts until all 30 checks passed; traced A* step by step on paper to verify the frontier behaviour before writing Q3 answers |
-| Q3, Q5 | AI chat assistant | Asked for explanations of the outputs and help drafting answers for the comparison table and Q5 discussion questions | Rewrote the answers in my own words; verified the greedy/A* scores (g + h) myself against the map; answers to Q1 are my own |
+| Q2, Q4 | Qwen 4 35B A3B | Asked for help implementing priority_search, the three priority functions, accept_probability and anneal following the TODO specs; reviewed the generated code line by line | Ran both check scripts until all 30 checks passed; traced A* step by step on paper to verify the frontier behaviour before writing Q3 answers |
+| Q3, Q5 | Qwen 4 35B A3B | Asked for explanations of the outputs and help drafting answers for the comparison table and Q5 discussion questions | Rewrote the answers in my own words; verified the greedy/A* scores (g + h) myself against the map; answers to Q1 are my own |
